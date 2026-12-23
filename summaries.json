@@ -1323,31 +1323,31 @@
   "t": "GitHub、Linear 個人憑證失效時不再改用團隊 token",
   "d": "成員連了 GitHub 或 Linear 個人憑證，但 token 暫時無法使用時，原本會改發團隊 token，好像沒連過帳號一樣。現在會直接讓請求失敗：暫時性錯誤回 503，讓 agent 知道它要的身分目前不可用，不會用錯帳號操作。影響 backend，修正 #7951。",
   "w": null,
-  "at": "2026-12-23T05:57:58Z"
+  "at": "2026-12-23T09:05:45Z"
  },
  "7948": {
   "t": "Desktop 可在右側面板預覽 PDF 檔案卡",
   "d": "對話裡的 PDF 檔案卡原本只有檔名和 Download，不像 .md、.html、.xlsx、.docx 可以在右側面板開啟。現在 PDF 也能直接在右側面板預覽。只影響 Desktop。",
   "w": null,
-  "at": "2026-12-23T05:21:23Z"
+  "at": "2026-12-23T07:04:40Z"
  },
  "7946": {
   "t": "Desktop 安裝版不再接受除錯開關",
   "d": "安裝版 Desktop 原本也會吃只給開發和 e2e 測試用的開關，設了 ATLAS_DEV_CDP_PORT 或帶 --remote-debugging-port、--inspect 啟動時會開啟除錯埠。現在這些開關只在未打包的開發版有效，安裝版會在主程序最先檢查並擋下。只影響 Desktop，屬於安全性修正。",
   "w": null,
-  "at": "2026-12-23T05:56:11Z"
+  "at": "2026-12-23T08:08:17Z"
  },
  "7945": {
   "t": "新增 Oh My Pi 文件並列入 iOS 與 Android",
   "d": "為 Oh My Pi runtime 新增英文、繁中、簡中說明頁，涵蓋執行位置、安裝方式（官方安裝程式、Homebrew 或 Bun）、API key 與帳號登入、獨立 home 目錄和疑難排解，並讓 iOS、Android 也列出這個 runtime。是 #7937 的第 3 部分，依賴 #7941 與 #7938。",
   "w": null,
-  "at": "2026-12-23T05:12:12Z"
+  "at": "2026-12-23T07:23:28Z"
  },
  "7944": {
   "t": "Desktop 在唯讀磁碟執行的 Mac 不再顯示自動安裝開關",
   "d": "Mac 直接從掛載的 DMG 等唯讀磁碟執行 Nuphos 時永遠無法安裝更新。設定頁已經隱藏自動安裝開關，但送給電腦卡片的更新狀態仍帶著這個選項，卡片上還是看得到。現在唯讀時不再送出這個欄位。只影響 Desktop，延續 #7901。",
   "w": null,
-  "at": "2026-12-23T05:03:37Z"
+  "at": "2026-12-23T08:33:35Z"
  },
  "7942": {
   "t": "Desktop ⌘K 人員搜尋可以用名稱找到同事的公開 Bot",
@@ -1468,5 +1468,155 @@
   "d": "Desktop 給 Claude Code 一個獨立的 claude-home，不讀擁有者的設定，所以終端機已設定好的閘道（ANTHROPIC_BASE_URL、token、模型等）必須重新輸入，runtime 還會顯示未登入。現在電腦自己的 runtime 會帶入這些閘道變數。只影響 Desktop 的本機 runtime，修正 #7800。",
   "w": null,
   "at": "2026-12-21T10:01:51Z"
+ },
+ "7994": {
+  "t": "Desktop runtime 選單每個 runtime 一行，依剩餘用量排序",
+  "d": "runtime 選擇子選單改成每個 runtime 一行，依剩餘用量排序，用完的放在最後一個有標示的群組。每行顯示供應商圖示、名稱，以及最緊的用量窗口、小量表、剩餘百分比，用完時另顯示重置時間；供應商名稱改在滑過名稱時顯示。只影響 Desktop，修正 #7289。",
+  "w": null,
+  "at": "2026-12-23T11:57:11Z"
+ },
+ "7991": {
+  "t": "Desktop 任務清單載入中點分頁不再誤開 New Bot",
+  "d": "側邊欄分頁的清單還在載入時點下去，原本會被當成空清單而開啟 New Bot，接著側邊欄跟著跳到 Bots 頁。現在載入中不會開 New Bot；另外 e2e 的離開任務輔助在滑過逾時時會回報側邊欄狀態，方便除錯。只影響 Desktop，是 #4394 的一部分，關聯 #7824。",
+  "w": null,
+  "at": "2026-12-23T11:55:03Z"
+ },
+ "7990": {
+  "t": "Desktop 保留登入檢查逾時的 Antigravity runtime",
+  "d": "在 Linux 電腦上用 Google 登入新加入的 Antigravity runtime，明明登入成功、token 也存好，卻顯示「尚未登入」（#7989）。原因是保留 runtime 前的 agy models 檢查只給 10 秒，但部分機器光這個指令就要約 11 秒。現在檢查逾時不會讓 runtime 被丟掉。影響 Desktop 的本機 runtime。",
+  "w": null,
+  "at": "2026-12-23T11:42:32Z"
+ },
+ "7987": {
+  "t": "頻道與 WhatsApp 連線只能由真人建立或中斷",
+  "d": "Agent token 和執行時 token 現在連接或中斷 Slack、Lark 頻道以及 WhatsApp 時會被拒絕（403），這類連線只能由使用者本人操作。影響 backend，屬於權限修正，修正 #7986。",
+  "w": null,
+  "at": "2026-12-23T11:09:58Z"
+ },
+ "7985": {
+  "t": "e2e 測試容許 Desktop 預先載入已刪除的 Bot 私訊",
+  "d": "只改測試：Bot 聊天的 e2e 偶爾失敗，因為前一個情境刪掉的 Bot 對 Bot 聊天，Desktop 還留著那一列並預先載入，backend 回 404 就讓下一個測試出錯。現在測試會容許這個情況。使用者看不到變化，修正 #7984，是 #4394 的一部分。",
+  "w": null,
+  "at": "2026-12-23T11:39:34Z"
+ },
+ "7982": {
+  "t": "Desktop 與 Trigger 觀測同步 backend 認得的供應商錯誤文字",
+  "d": "延續 #7846 和 #7805：Desktop 的回覆失敗原因也能辨識 backend 新增的三種模型不可用文字（地區封鎖、MiniMax unknown model、CC Switch）。backend 另外把 Ollama 的 session 用量上限視為供應商拒絕，不再送到錯誤追蹤。影響 Desktop 與 backend。",
+  "w": null,
+  "at": "2026-12-23T11:14:40Z"
+ },
+ "7981": {
+  "t": "貢獻文件指向共用的設計 token",
+  "d": "在貢獻指南加上指向共用語意設計 token 來源與其 README 的說明，讓貢獻者知道去哪裡找。只改文件，修正 #7980。",
+  "w": null,
+  "at": "2026-12-23T11:04:35Z"
+ },
+ "7979": {
+  "t": "Google OAuth 設定顯示自己部署的回呼網址",
+  "d": "自架團隊在 Google Cloud Console 設定自己的 Google OAuth client 時，需要知道部署網址對應的回呼網址。現在 backend 會依實際網址算出所有 Google 服務的回呼網址並回傳，Desktop 的設定頁直接顯示。影響 backend 與 Desktop，主要給自架使用者。",
+  "w": null,
+  "at": "2026-12-23T12:04:19Z"
+ },
+ "7978": {
+  "t": "主機 shell 存取與 on-prem token 變更只能由真人操作",
+  "d": "Agent token 和執行時 token 現在不能再替 AWS EC2、Lightsail、GCP GCE 主機開 SSH 存取，也不能變更 on-prem 叢集的 token，會回 403。這些操作留給使用者本人。影響 backend，屬於權限修正，修正 #7976。",
+  "w": null,
+  "at": "2026-12-23T10:11:25Z"
+ },
+ "7977": {
+  "t": "Google OAuth client secret 改用專屬加密金鑰",
+  "d": "儲存或讀取團隊的 Google OAuth client secret 原本借用 Linear 的加密設定，Linear 金鑰沒設或不一致時，設定 Google OAuth 卻會看到「重新綁定 Linear」之類的錯誤訊息。現在改用專屬的加密器，錯誤訊息也正確。影響 backend，主要是自架環境。",
+  "w": null,
+  "at": "2026-12-23T12:04:18Z"
+ },
+ "7975": {
+  "t": "連線的共用設定與權限申請只能由真人處理",
+  "d": "Agent token 或 agent 執行原本可以把使用者的連線在個人與團隊共用間切換，也能核准或拒絕權限申請。現在這些操作會被拒絕，只能由使用者本人進行。影響 backend 的 35 種連線，屬於權限修正。",
+  "w": null,
+  "at": "2026-12-23T10:38:51Z"
+ },
+ "7973": {
+  "t": "Desktop 讀取 PDF 預覽時顯示載入中",
+  "d": "讀取 PDF 時右側面板原本是一片空白，直到資料到達。現在會顯示轉圈與「Loading 檔名」文字。只影響 Desktop，修正 #7957，依賴 #7948。",
+  "w": null,
+  "at": "2026-12-23T09:14:20Z"
+ },
+ "7972": {
+  "t": "Desktop 錯誤回報去除資源 ID 與路徑",
+  "d": "renderer_error 事件原本除了憑證與 email 外，會原封不動帶著 backend 錯誤文字，裡面可能有雲端帳號 ID、ARN、UUID、檔案或請求路徑。現在回報前會遮掉這些識別資訊，只保留錯誤來源、階段與種類。只影響 Desktop 的錯誤回報，修正 #7971。",
+  "w": null,
+  "at": "2026-12-23T12:01:18Z"
+ },
+ "7970": {
+  "t": "backend 從實際路由自動產生路由清單",
+  "d": "#7943 第 1a 步的後半：依實際提供的路由、route-access.json 和 OpenAPI 定義，自動產生一份列出每個路由與其存取政策的清單。目前還沒有程式讀取它，請求處理不受影響。改動 99 個檔案，依賴 #7967，使用者看不到變化。",
+  "w": null,
+  "at": "2026-12-23T11:42:02Z"
+ },
+ "7969": {
+  "t": "Desktop 檔案窗格不再跳出「No runtime selected」",
+  "d": "在沒有 runtime 的對話（群組聊天、與同事聊天、Bot 之間的聊天等）開著 Files 分頁時，每次載入窗格都會跳出紅色「No runtime selected」錯誤通知，切回分頁也會重跳。窗格本身已經顯示同樣的說明，現在不再另外跳通知。只影響 Desktop。",
+  "w": null,
+  "at": "2026-12-23T10:35:03Z"
+ },
+ "7967": {
+  "t": "backend 新增路由清單與存取政策的型別",
+  "d": "#7943 第 1a 步的前半：在 backend 新增路由清單需要的型別定義，包括路由、存取政策、範圍等。目前還沒有程式使用，請求處理不受影響，使用者看不到變化。取代 #7962。",
+  "w": null,
+  "at": "2026-12-23T10:41:13Z"
+ },
+ "7966": {
+  "t": "backend 停止簽發和接受沒用到的全團隊執行 JWT",
+  "d": "backend 原本每個 agent 回合都會簽一個不限團隊、最長 8 小時的執行 JWT，並接受它作為驗證；但 runtime 早已改用各自的對話 token，沒人再讀它，而它不受團隊限制。現在從簽發到驗證整個移除。影響 backend，屬於安全性修正，修正 #7964。",
+  "w": null,
+  "at": "2026-12-23T08:34:40Z"
+ },
+ "7965": {
+  "t": "New Group Chat 開不了 Bot 聊天時顯示「Failed to open chat」",
+  "d": "在 New Group Chat 只選一個 Bot 又沒填名稱時，其實是開與該 Bot 的一對一聊天（#5683），失敗時卻顯示「Could not create the group chat」。現在改顯示「Failed to open chat」，與 #7949 其他開 Bot 聊天的地方一致。只影響 Desktop。",
+  "w": null,
+  "at": "2026-12-23T08:19:18Z"
+ },
+ "7963": {
+  "t": "新增 GitHub Copilot CLI 作為本機 runtime",
+  "d": "把 GitHub Copilot CLI 加為 Desktop 的本機 runtime，做法與 Cursor runtime（#5012）相同：runtime 端支援裝置碼登入、各 runtime 獨立的登入儲存和權限處理，backend 新增 provider、探測與登入控制。改動涵蓋 runtime、backend 與 Desktop 共 72 個檔案，修正 #7727。",
+  "w": null,
+  "at": "2026-12-23T10:03:57Z"
+ },
+ "7960": {
+  "t": "Bot 聊天開不了時顯示「Failed to open chat」",
+  "d": "開啟 Bot 聊天失敗時，通知原本寫「Failed to open task」，但失敗的是 Bot 聊天不是任務。現在三個開 Bot 聊天的地方（⌘K People 選同事的公開 Bot 等）都改成「Failed to open chat」。只影響 Desktop，修正 #7949。",
+  "w": null,
+  "at": "2026-12-23T08:09:45Z"
+ },
+ "7959": {
+  "t": "iOS 首頁提示可選擇的 App Store 更新",
+  "d": "手動更新的人容易錯過修正，現在 iOS App 開到 Bots 或 Tasks 清單時，若有相容的新版本會提示：「Update」開啟 App Store 頁面，「Not now」回到首頁。同一版本只提示一次。只影響 iOS。",
+  "w": null,
+  "at": "2026-12-23T11:50:25Z"
+ },
+ "7958": {
+  "t": "runtime 升級 Claude Agent SDK 以支援 Opus 5.6 與 Sonnet 5.6",
+  "d": "把 runtime 的 Claude Code adapter 使用的 Claude Agent SDK 從 0.3.352 升到 0.3.357；0.3.354 起才認得 claude-opus-5-6 和 claude-sonnet-5-6。合併後 Box 上的 Claude Code 模型選單就會出現這兩個模型。影響 runtime。",
+  "w": null,
+  "at": "2026-12-23T09:35:36Z"
+ },
+ "7956": {
+  "t": "runtime 的 hono 套件升級到 4.13.28",
+  "d": "Dependabot 把 runtime 中 claude-agent-acp 使用的 hono 從 4.13.18 升到 4.13.28，新版包含安全性修正，例如 HEAD 請求沒有取消串流回應的問題。只影響 runtime 的相依套件。",
+  "w": null,
+  "at": "2026-12-23T08:55:24Z"
+ },
+ "7954": {
+  "t": "Desktop 頁面瀏覽事件不再帶頁面內容",
+  "d": "開啟「傳送當機報告與使用資料」時，Desktop 的頁面瀏覽事件原本帶著完整的 App 內網址和頁面標題，其中可能有開啟的檔案路徑、內建瀏覽器造訪的網址、bucket 名稱、repo 名稱和帳號資訊。現在只送不含這些內容的頁面類型。只影響 Desktop 的使用資料回報。",
+  "w": null,
+  "at": "2026-12-23T07:59:16Z"
+ },
+ "7962": {
+  "t": "新增路由清單與存取政策的型別（已取代）",
+  "d": "#7943 第 1a 步的前半，在 backend 新增路由清單需要的型別定義，尚未被任何程式使用，請求處理不受影響。",
+  "w": "被 #7967 取代：同樣的改動，只是整理過 commit 訊息。",
+  "at": "2026-12-23T07:42:09Z"
  }
 }
